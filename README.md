@@ -1,12 +1,14 @@
 # Research data checks
 
-Check a CSV of daily digital asset transfers before charting net flows. This small command-line tool reads one series and reports the source lines to review. Both example files use fictional data.
+Check a CSV of daily digital asset transfers before charting net flows. The tool flags arithmetic errors, duplicate dates, gaps and mixed units, then points to the lines to review.
 
-On January 2 in the sample, inflows totaled USD 800,000 and outflows reached USD 1.1 million. A chart using the reported net flow would show a USD 300,000 inflow. The arithmetic gives a USD 300,000 outflow. The file also contains a second row for January 2, skips January 3 and switches units on January 4. Adding up the column would hide all four problems.
+**A missing minus sign reverses the conclusion.** On line 3 of the [fictional sample](examples/review.csv), more money went out than came in. The reported figure would show an inflow.
 
-## Try it
+![January 2 example. The CSV reports a $300,000 inflow. Subtracting $1.1 million in outflows from $800,000 in inflows gives a $300,000 outflow.](docs/flow-check.svg)
 
-Run from the repository root with Python 3.10 or later. No packages or network access are required.
+## Reproduce the check
+
+Run from the repository root with Python 3.10 or later. No dependencies or network access required.
 
 ```sh
 python3 check_flows.py examples/review.csv
@@ -19,14 +21,13 @@ line 5: expected USD, found 'USD_millions'
 lines 3 and 5: missing 2026-01-03
 ```
 
-The tool leaves the input untouched. Check the source before choosing which duplicate to keep or filling a gap. A missing day could have nonzero flows.
+Lines 3 and 4 both cover January 2. Only line 4 balances, but the checker leaves both rows intact. Verify the source before keeping either row, filling January 3 or converting January 4 to dollars.
+
+The [clean example](examples/clean.csv) should print `No issues found.` The second command runs the test suite.
 
 ```sh
 python3 check_flows.py examples/clean.csv
-```
-
-```text
-No issues found.
+python3 -m unittest -v
 ```
 
 ## Input
@@ -40,12 +41,10 @@ date,unit,inflows,outflows,net_flow
 
 - Dates use `YYYY-MM-DD`. The header counts as line 1.
 - Use `USD` throughout. Write amounts in dollars with up to 18 integer digits and two decimal places, without separators.
-- Inflows and outflows are nonnegative. Net flow equals inflows minus outflows. The check uses decimal arithmetic and compares the reported amounts exactly.
+- Inflows and outflows are nonnegative. The checker verifies `net_flow = inflows - outflows` using exact decimal arithmetic.
 
 ## Scope
 
 The checker compares dates between the first and last observed days. It cannot detect missing days outside that range, validate an exchange rate or catch a scaling mistake if the unit label still says `USD`. A clean result only establishes internal consistency under these rules.
 
 Exit codes are `0` for a clean file, `1` for review findings and `2` for an unreadable file, invalid CSV syntax, incorrect header or missing data rows.
-
-Run the tests with `python3 -m unittest -v`.

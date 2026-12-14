@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="266" viewBox="0 0 640 266"
+     role="img" aria-labelledby="flow-title flow-desc">
+  <title id="flow-title">One missing sign changes a net outflow to a reported inflow</title>
+  <desc id="flow-desc">The fictional January 2 row reports positive 300,000 dollars. Subtracting 1,100,000 dollars in outflows from 800,000 dollars in inflows gives negative 300,000 dollars.</desc>
+  <rect x="1" y="1" width="638" height="264" rx="14" fill="#f5f8f7" stroke="#cbd8d3" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#152c28">
+    <text x="320" y="35" font-size="21" fill="#425e55">Jan 2, 2026 · review.csv · line 3</text>
+    <text x="320" y="76" font-size="29" font-weight="bold">$800k in − $1.1m out = −$300k</text>
+    <path d="M24 96H616" stroke="#cbd8d3" stroke-width="2"/>
+    <g font-size="23">
+      <text x="161" y="131">Calculated outflow</text>
+      <text x="479" y="131">Reported inflow</text>
+    </g>
+    <g font-size="44" font-weight="bold">
+      <text x="161" y="182" fill="#08584c">−$300k</text>
+      <text x="479" y="182" fill="#933b1a">+$300k</text>
+    </g>
+    <path d="M32 213l22-16v10h260v12H54v10Z" fill="#117263"/>
+    <path d="M608 213l-22-16v10H326v12h260v10Z" fill="#b24b21"/>
+    <path d="M320 192v40" stroke="#425e55" stroke-width="2"/>
+    <text x="320" y="254" font-size="21" fill="#425e55">$0</text>
+  </g>
+</svg>

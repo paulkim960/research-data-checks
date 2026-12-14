@@ -4,7 +4,16 @@ Check a CSV of daily digital asset transfers before charting net flows. The tool
 
 **A missing minus sign reverses the conclusion.** On line 3 of the [fictional sample](examples/review.csv), more money went out than came in. The reported figure would show an inflow.
 
+![Four sample rows and the output of two checks. The first file has a reversed sign, a duplicate date, a unit change and a missing day. The clean file passes.](docs/example-report.jpg)
+
+*This static example pairs the annotated CSV with actual terminal output. The Python script prints the findings shown in the lower panel.*
+
+<details>
+<summary>Check the arithmetic on line 3</summary>
+
 ![January 2 example. The CSV reports a $300,000 inflow. Subtracting $1.1 million in outflows from $800,000 in inflows gives a $300,000 outflow.](docs/flow-check.svg)
+
+</details>
 
 ## Reproduce the check
 

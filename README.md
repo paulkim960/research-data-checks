@@ -1,10 +1,12 @@
 # Research data checks
 
+**[Open the example report](https://paulkim960.github.io/research-data-checks/)** · [Review CSV](examples/review.csv) · [Clean CSV](examples/clean.csv)
+
 Check a CSV of daily digital asset transfers before charting net flows. The tool flags arithmetic errors, duplicate dates, gaps and mixed units, then points to the lines to review.
 
 **A missing minus sign reverses the conclusion.** On line 3 of the [fictional sample](examples/review.csv), more money went out than came in. The reported figure would show an inflow.
 
-![Four sample rows and the output of two checks. The first file has a reversed sign, a duplicate date, a unit change and a missing day. The clean file passes.](docs/example-report.jpg)
+[![Four sample rows and the output of two checks. The first file has a reversed sign, a duplicate date, a unit change and a missing day. The clean file passes.](docs/example-report.jpg)](https://paulkim960.github.io/research-data-checks/)
 
 *This static example pairs the annotated CSV with actual terminal output. The Python script prints the findings shown in the lower panel.*
 
@@ -38,6 +40,8 @@ The [clean example](examples/clean.csv) should print `No issues found.` The seco
 python3 check_flows.py examples/clean.csv
 python3 -m unittest -v
 ```
+
+Run `python3 build_report.py` to regenerate [the static example](index.html) from the two bundled CSVs. The script runs both checks and adds annotations specific to these examples. The public page does not upload files or run Python.
 
 ## Input
 

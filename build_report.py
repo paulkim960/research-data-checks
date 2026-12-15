@@ -140,6 +140,7 @@ page = f"""<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research data checks | Sample run</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
   <style>{styles}</style>
 </head>
 <body>
